@@ -378,3 +378,8 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+@media (min-width: 1000px) {
+  .caption-video {
+    height: clamp(220px, 34vh, 380px);
+  }
+}
