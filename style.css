@@ -1,0 +1,380 @@
+/* ABDULLAH & DALIA — Responsive styles */
+:root {
+  color-scheme: dark;
+  --pink: #dd6a94;
+  --page-bg: #000;
+  --text: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* Full-screen background video */
+.hero {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lilly {
+  /* Always glued to the right edge, full height, on every screen. */
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  height: 100%;
+  /* Video is 9:16, so width follows the screen height (56.25 = 9/16 * 100).
+     On very wide/short screens it never gets smaller than 38vw. */
+  width: max(56.25vh, 38vw);
+  width: max(56.25dvh, 38vw);
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Photo and CapCut caption video */
+.polaroid-container {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  display: flex;
+  width: 55%;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 20px);
+  padding: max(16px, env(safe-area-inset-top)) 12px
+    max(16px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.polaroid {
+  position: relative;
+  width: min(250px, 42vw);
+  flex: 0 1 auto;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.caption-video {
+  display: block;
+  width: min(680px, 100%);
+  height: clamp(90px, 15vh, 180px);
+  flex: 0 1 auto;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Question overlay */
+#loveGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top)) 16px
+    max(24px, env(safe-area-inset-bottom));
+  background: #000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loveGate.hide {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.love-box {
+  width: min(450px, 100%);
+  margin: auto;
+  color: var(--text);
+  text-align: center;
+}
+
+#loveQuestion {
+  margin-bottom: 15px;
+  font-size: clamp(25px, 4vw, 30px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+#loveSubtitle {
+  min-height: 25px;
+  color: #c5c5c5;
+  font-size: 15px;
+  transition: opacity 0.3s ease;
+}
+
+.love-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.love-buttons button,
+#sendAnswerBtn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 25px;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  touch-action: manipulation;
+}
+
+#yesBtn,
+#sendAnswerBtn {
+  background: var(--pink);
+  color: #171717;
+}
+
+#noBtn {
+  background: #292929;
+  color: var(--text);
+}
+
+.love-buttons button:hover,
+#sendAnswerBtn:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+.question-extra {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.question-extra[hidden],
+.replay-experience[hidden] {
+  display: none !important;
+}
+
+#loveAnswer {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  max-height: 35vh;
+  resize: vertical;
+  padding: 15px 17px;
+  border: 1px solid rgba(233, 181, 200, 0.55);
+  border-radius: 16px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.7;
+}
+
+#loveAnswer:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+#loveAnswer::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#sendAnswerBtn {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+#sendAnswerBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#answerStatus {
+  margin-top: 10px;
+  color: var(--pink);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#answerStatus[data-status="error"] {
+  color: #ff9a9a;
+}
+
+#noMessage {
+  display: none;
+  margin: 20px auto 0;
+  color: var(--pink);
+  font-size: 15px;
+  line-height: 1.6;
+  pointer-events: none;
+  animation: noMessageAppear 0.3s ease;
+}
+
+@keyframes noMessageAppear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Replay control */
+.replay-experience {
+  position: fixed;
+  z-index: 20;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(234, 182, 200, 0.75);
+  border-radius: 999px;
+  padding: 11px 20px;
+  background: rgba(8, 8, 8, 0.78);
+  color: var(--pink);
+  font: 600 14px/1.3 Inter, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.2s ease, transform 0.2s ease;
+  touch-action: manipulation;
+}
+
+.replay-experience:hover {
+  background: rgba(233, 181, 200, 0.18);
+  transform: translateX(-50%) scale(1.04);
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  .polaroid-container {
+    width: 42%;
+    gap: clamp(8px, 1.5vh, 14px);
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .polaroid {
+    width: min(130px, 31vw);
+  }
+
+  .polaroid img {
+    max-height: 58dvh;
+  }
+
+  .caption-video {
+    width: 100%;
+    height: clamp(75px, 13vh, 125px);
+  }
+
+
+  .love-box {
+    width: min(450px, 100%);
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+
+  .polaroid-container {
+    width: 42%;
+  }
+
+  .polaroid {
+    width: min(118px, 31vw);
+  }
+
+  .caption-video {
+    height: clamp(68px, 11vh, 100px);
+  }
+
+  .love-buttons {
+    gap: 10px;
+  }
+
+  .love-buttons button,
+  #sendAnswerBtn {
+    padding-right: 21px;
+    padding-left: 21px;
+  }
+
+  .replay-experience {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Short landscape screens */
+@media (max-height: 520px) and (orientation: landscape) {
+  .polaroid-container {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .polaroid {
+    width: min(30vw, 190px);
+  }
+
+  .polaroid img {
+    max-height: 72dvh;
+  }
+
+  .caption-video {
+    width: min(28vw, 300px);
+    height: 65dvh;
+  }
+
+  #loveGate {
+    align-items: flex-start;
+  }
+
+  .love-box {
+    margin: auto;
+  }
+}
+
+/* Reduce motion for users who request it in device settings. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
