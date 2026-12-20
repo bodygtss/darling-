@@ -1,0 +1,290 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* Background video */
+.hero {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lilly {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(320px, 45vw, 650px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Photo */
+.polaroid-container {
+  position: fixed;
+  
+  inset: 0 auto 0 0;
+  width: 55%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2vh, 20px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.polaroid {
+  width: min(250px, 42vw);
+  position: relative;
+
+  top: 0;
+  left: 0;
+}
+
+/* CapCut captions video displayed directly under the photo. */
+.caption-video {
+  display: block;
+  width: min(680px, 100%);
+  height: clamp(120px, 15vh, 180px);
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  flex: 0 0 auto;
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Question overlay */
+#loveGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background: #000000;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#loveGate.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.love-box {
+  width: min(90%, 450px);
+  text-align: center;
+  color: #fff;
+  margin: auto;
+}
+
+
+#loveQuestion {
+  font-size: 30px;
+  margin-bottom: 15px;
+  opacity: 1;
+  transition: opacity .3s ease;
+}
+
+#loveSubtitle {
+  min-height: 25px;
+  color: #c5c5c5;
+  font-size: 15px;
+  transition: opacity .3s ease;
+}
+
+.love-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.love-buttons button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+#yesBtn {
+  background: #dd6a94;
+  color: #171717;
+}
+
+#noBtn {
+  background: #292929;
+  color: #fff;
+}
+
+.love-buttons button:hover {
+  transform: scale(1.08);
+}
+
+.question-extra {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.question-extra[hidden] {
+  display: none !important;
+}
+
+#loveAnswer {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  padding: 15px 17px;
+  border: 1px solid rgba(233,181,200,.55);
+  border-radius: 16px;
+  outline: none;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  font: inherit;
+  line-height: 1.7;
+}
+
+#loveAnswer::placeholder {
+  color: rgba(255,255,255,.55);
+}
+
+#sendAnswerBtn {
+  margin-top: 14px;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 25px;
+  background: #dd6a94;
+  color: #171717;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#sendAnswerBtn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+#answerStatus {
+  margin-top: 10px;
+  color: #dd6a94;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+#noMessage {
+  display: none;
+  margin: 20px auto 0;
+  color: #dd6a94;
+  font-size: 15px;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+.no-message {
+  animation: noMessageAppear .3s ease;
+}
+
+@keyframes noMessageAppear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .polaroid-container {
+    width: 55%;
+  }
+
+  .polaroid {
+    width: min(190px, 42vw);
+    left: 0;
+    top: 0;
+  }
+
+  .caption-video {
+    width: min(88%, 340px);
+    height: clamp(85px, 13vh, 125px);
+  }
+
+  .lilly {
+    width: 55vw;
+  }
+}
+
+@media (max-width: 420px) {
+  #loveQuestion { font-size: 25px; }
+  .love-box { width: 94%; }
+  .love-buttons button { padding: 12px 24px; }
+}
+
+
+/* Replay button: appears only after the gift experience opens. */
+.replay-experience {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  border: 1px solid rgba(234, 182, 200, 0.7490196078431373);
+  border-radius: 999px;
+  padding: 11px 20px;
+  background: rgba(8, 8, 8, .78);
+  color: #dd6a94;
+  font: 600 14px/1.3 Inter, Arial, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background .2s ease, transform .2s ease;
+}
+
+.replay-experience:hover {
+  background: rgba(233, 181, 200, .18);
+  transform: translateX(-50%) scale(1.04);
+}
+
+.replay-experience[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 420px) {
+  .replay-experience {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 10px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
